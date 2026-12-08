@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوحدة الرابعة: الروابط التساهمية | كيمياء 2-1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --white: #FFFFFF;
+      --text: #1E293B;
+      --muted: #64748B;
+      --blue: #2563EB;
+      --blue-soft: #EFF6FF;
+      --blue-border: #BFDBFE;
+      --gold: #D97706;
+      --gold-soft: #FEFCE8;
+      --gold-border: #FDE68A;
+      --border: #E2E8F0;
+      --ok-bg: #DCFCE7;
+      --ok-text: #166534;
+      --ok-border: #86EFAC;
+      --no-bg: #FEE2E2;
+      --no-text: #991B1B;
+      --no-border: #FCA5A5;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.85;
+      padding-bottom: 50px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 65%, #FEFCE8 100%);
+      border-bottom: 2px solid var(--gold-border);
+      padding: 28px 16px 22px;
+      text-align: center;
+    }
+
+    .hero .badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      color: var(--blue);
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .tabs-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+      box-shadow: 0 3px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .tab-btn.gold-tab.active {
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      border-bottom: 3px solid #F59E0B;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    .lesson-nav {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .lesson-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid var(--blue-border);
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .chip-btn:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .download-btn {
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 6px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .download-btn:hover {
+      background: var(--gold);
+      color: var(--white);
+    }
+
+    .lesson-banner {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-right: 5px solid var(--blue);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 28px 0 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lesson-banner h2 {
+      color: var(--blue);
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .lesson-banner span {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .card-title .dot.gold {
+      background: var(--gold);
+    }
+
+    .card ul {
+      padding-right: 20px;
+    }
+
+    .card li {
+      margin-bottom: 7px;
+    }
+
+    .card li strong {
+      color: var(--blue);
+    }
+
+    .card.extra-card {
+      background: linear-gradient(to left, #FFFFFF, #FEFCE8);
+      border: 1px solid var(--gold-border);
+      border-right: 4px solid var(--gold);
+    }
+
+    .card.extra-card .card-title {
+      color: #B45309;
+    }
+
+    .card.extra-card li strong {
+      color: #B45309;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      background: var(--white);
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      text-align: center;
+    }
+
+    th {
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    tr:nth-child(even) td {
+      background: #FAFCFF;
+    }
+
+    .shapes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .shape-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .shape-box b {
+      display: block;
+      color: var(--blue);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .shape-box small {
+      display: block;
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .legend {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .quiz-header-card {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-top-row h2 {
+      color: var(--blue);
+      font-size: 1.25rem;
+    }
+
+    .quiz-counter {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563EB, #F59E0B);
+      transition: width 0.3s ease;
+    }
+
+    .q-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-num {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 2px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .opt-btn {
+      display: block;
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+    }
+
+    .opt-btn.selected {
+      border-color: var(--blue);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--ok-border);
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--no-border);
+      background: var(--no-bg);
+      color: var(--no-text);
+      font-weight: 700;
+    }
+
+    .explain-box {
+      margin-top: 10px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-right: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+      color: #92400E;
+    }
+
+    .quiz-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-primary {
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 11px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+    }
+
+    .btn-gold {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .score-card {
+      background: linear-gradient(135deg, #EFF6FF, #FEFCE8);
+      border: 2px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .score-card .score-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--blue);
+    }
+
+    .score-card p {
+      color: #92400E;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="badge">كيمياء 2-1 · الصف الثاني الثانوي · الوحدة الرابعة</div>
+    <h1>الروابط التساهمية — الملخص الشامل والاختبارات</h1>
+    <p>مرجع متكامل مقسّم بوضوح للدروس الخمسة، مع 60 سؤالاً تدريبياً موزعة على ثلاثة اختبارات مستقلة</p>
+  </header>
+
+  <nav class="tabs-bar" id="main-tabs">
+    <button class="tab-btn active" onclick="switchTab('summary', this)">الملخص الشامل (5 دروس)</button>
+    <button class="tab-btn gold-tab" onclick="switchTab('quiz1', this)">الاختبار الأول (20 سؤالاً)</button>
+    <button class="tab-btn gold-tab" onclick="switchTab('quiz2', this)">الاختبار الثاني (20 سؤالاً)</button>
+    <button class="tab-btn gold-tab" onclick="switchTab('quiz3', this)">الاختبار الثالث (20 سؤالاً)</button>
+  </nav>
+
+  <main class="container">
+    <section id="summary-view" class="view-section active">
+      <div class="lesson-nav">
+        <div class="lesson-chips">
+          <button class="chip-btn" onclick="jumpTo('lesson-1')">1. الرابطة التساهمية</button>
+          <button class="chip-btn" onclick="jumpTo('lesson-2')">2. تسمية الجزيئات</button>
+          <button class="chip-btn" onclick="jumpTo('lesson-3')">3. التراكيب الجزيئية</button>
+          <button class="chip-btn" onclick="jumpTo('lesson-4')">4. أشكال الجزيئات</button>
+          <button class="chip-btn" onclick="jumpTo('lesson-5')">5. الكهروسالبية والقطبية</button>
+        </div>
+        <button class="download-btn" onclick="downloadSummary()">تنزيل ملف الملخص</button>
+      </div>
+
+      <div id="summary-content">
+        <!-- LESSON 1 -->
+        <div class="lesson-banner" id="lesson-1">
+          <h2>الدرس الأول: الرابطة التساهمية</h2>
+          <span>المفاهيم الأساسية والخواص</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>التعريفات والقواعد الأساسية</div>
+          <ul>
+            <li><strong>الرابطة التساهمية:</strong> رابطة كيميائية تنتج عن مشاركة كلا الذرتين الداخلتين في تكوين الرابطة بزوج إلكتروني واحد أو أكثر.</li>
+            <li><strong>الجزيء:</strong> يتكون عندما ترتبط ذرتان أو أكثر برابطة تساهمية.</li>
+            <li><strong>قاعدة الثمانية:</strong> تميل الذرات إلى اكتساب أو خسارة أو مشاركة الإلكترونات لتحصل على 8 إلكترونات تكافؤ مستقرة (باستثناء الهيدروجين الذي يستقر بإلكترونين).</li>
+            <li><strong>الجزيئات ثنائية الذرة:</strong> توجد سبعة عناصر في الطبيعة على هيئة جزيئات من ذرتين (<strong>H₂, N₂, O₂, F₂, Cl₂, Br₂, I₂</strong>) لأن الجزيء أكثر استقراراً من الذرة المنفردة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>مقارنة أنواع الروابط التساهمية ورابطتي سيجما (σ) وباي (π)</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>نوع الرابطة</th>
+                  <th>عدد الأزواج المشتركة</th>
+                  <th>عدد الإلكترونات</th>
+                  <th>مكوناتها من σ و π</th>
+                  <th>مثال</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>أحادية</td>
+                  <td>1 زوج</td>
+                  <td>2 إلكترون</td>
+                  <td>1 سيجما (σ)</td>
+                  <td>H₂ , CH₄</td>
+                </tr>
+                <tr>
+                  <td>ثنائية</td>
+                  <td>2 زوج</td>
+                  <td>4 إلكترونات</td>
+                  <td>1 سيجما (σ) + 1 باي (π)</td>
+                  <td>O₂ , CO₂</td>
+                </tr>
+                <tr>
+                  <td>ثلاثية</td>
+                  <td>3 أزواج</td>
+                  <td>6 إلكترونات</td>
+                  <td>1 سيجما (σ) + 2 باي (π)</td>
+                  <td>N₂ , C₂H₂</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap" style="margin-top: 12px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>وجه المقارنة</th>
+                  <th>رابطة سيجما (σ)</th>
+                  <th>رابطة باي (π)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>طريقة التداخل</td>
+                  <td>تداخل رأسي (رأساً مقابل رأس) لمستويات التكافؤ</td>
+                  <td>تداخل جانبي (جنباً إلى جنب) لمستويات p المتوازية</td>
+                </tr>
+                <tr>
+                  <td>موقع الكثافة الإلكترونية</td>
+                  <td>تتركز على طول المحور الواصل بين النواتين</td>
+                  <td>تتركز أعلى وأسفل محور الرابطة</td>
+                </tr>
+                <tr>
+                  <td>القوة</td>
+                  <td>أقوى من رابطة باي</td>
+                  <td>أضعف من رابطة سيجما</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>طول الرابطة وطاقتها وخواص المركبات التساهمية</div>
+          <ul>
+            <li><strong>طول الرابطة وطاقة التفكيك:</strong> كلما زاد عدد الإلكترونات المشتركة (من أحادية إلى ثنائية إلى ثلاثية)، <strong>قصر طول الرابطة</strong> وزادت قوتها وزادت طاقة تفكيكها (علاقة عكسية بين طول الرابطة وقوتها).</li>
+            <li><strong>التفاعل الماص للطاقة:</strong> تكون طاقة تفكيك روابط المتفاعلات أكبر من طاقة تكوين روابط النواتج.</li>
+            <li><strong>التفاعل الطارد للطاقة:</strong> تكون طاقة تكوين روابط النواتج أكبر من طاقة تفكيك روابط المتفاعلات.</li>
+            <li><strong>المركبات التساهمية الجزيئية:</strong> لينة في الحالة الصلبة، درجات انصهارها وغليانها منخفضة، ولا توصل التيار الكهربائي لضعف قوى التجاذب بين جزيئاتها.</li>
+            <li><strong>المواد الصلبة التساهمية الشبكية (الكريستالات):</strong> ترتبط ذراتها بشبكة متماسكة من الروابط التساهمية القوية في جميع الاتجاهات، فتمتاز بصلابة فائقة ودرجات انصهار عالية جداً، مثل <strong>الألماس</strong> و<strong>الكوارتز (SiO₂)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card extra-card">
+          <div class="card-title"><span class="dot gold"></span>معلومات إضافية قد تفيدك في الاختبار</div>
+          <ul>
+            <li><strong>طريقة سريعة لعدّ الروابط:</strong> احسب كل خط في الصيغة البنائية كـ <strong>رابطة سيجما واحدة</strong>، ثم أي خط إضافي فوق الأحادية يُعد <strong>رابطة باي</strong>. فمثلاً جزيء الإيثاين (H–C≡C–H) يحتوي على 3 روابط سيجما ورابطتي باي.</li>
+            <li><strong>تنبيه مهم:</strong> عند انصهار السكر أو الشمع تنكسر <em>القوى بين الجزيئات</em> فقط وليس الروابط التساهمية داخل الجزيء، أما في الألماس فتنكسر روابط تساهمية حقيقية؛ لذا يحتاج حرارة هائلة.</li>
+          </ul>
+        </div>
+
+        <!-- LESSON 2 -->
+        <div class="lesson-banner" id="lesson-2">
+          <h2>الدرس الثاني: تسمية الجزيئات</h2>
+          <span>المركبات الجزيئية والأحماض</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>قواعد تسمية المركبات الجزيئية ثنائية الذرة</div>
+          <ul>
+            <li>يُكتب اسم <strong>العنصر الثاني</strong> في الصيغة أولاً مضافاً إليه المقطع <strong>(ـيد)</strong>، ثم يُكتب اسم <strong>العنصر الأول</strong> كاملاً.</li>
+            <li>تُستخدم <strong>البادئات العددية</strong> لتحديد عدد ذرات كل عنصر: (1: أحادي، 2: ثنائي، 3: ثلاثي، 4: رباعي، 5: خماسي، 6: سداسي، 7: سباعي، 8: ثماني، 9: تساعي، 10: عشاري).</li>
+            <li><strong>قاعدة الحذف:</strong> تُحذف بادئة «أحادي» من العنصر الأول فقط (مثل CO: أول أكسيد الكربون، P₄O₁₀: عشاري أكسيد رباعي الفوسفور).</li>
+          </ul>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الصيغة</th>
+                  <th>الاسم الشائع</th>
+                  <th>الاسم العلمي</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>H₂O</td><td>الماء</td><td>أول أكسيد ثنائي الهيدروجين</td></tr>
+                <tr><td>NH₃</td><td>الأمونيا</td><td>ثالث هيدريد النيتروجين</td></tr>
+                <tr><td>N₂H₄</td><td>الهيدرازين</td><td>رابع هيدريد ثنائي النيتروجين</td></tr>
+                <tr><td>N₂O</td><td>أكسيد النيتروس</td><td>أول أكسيد ثنائي النيتروجين</td></tr>
+                <tr><td>NO</td><td>أكسيد النيتريك</td><td>أول أكسيد النيتروجين</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>تسمية الأحماض (الثنائية والأكسجينية)</div>
+          <ul>
+            <li><strong>الأحماض الثنائية (هيدروجين + عنصر آخر بدون أكسجين):</strong> نبدأ بكلمة (حمض) + بادئة (هيدرو) + جذر العنصر الثاني + اللاحقة (ـيك). مثل: <strong>HCl</strong> حمض الهيدروكلوريك، <strong>H₂S</strong> حمض الهيدروكبريتيك.</li>
+            <li><strong>الأحماض الأكسجينية (هيدروجين + أيون أكسجيني):</strong> لا نستخدم كلمة (هيدرو) أبداً، ونغيّر نهاية الأيون فقط:
+              <br>• إذا انتهى الأيون بـ <strong>(ـات)</strong> ← يصبح الحمض <strong>(ـيك)</strong> (نترات ← حمض النيتريك HNO₃، كبريتات ← حمض الكبريتيك H₂SO₄).
+              <br>• إذا انتهى الأيون بـ <strong>(ـيت)</strong> ← يصبح الحمض <strong>(ـوز)</strong> (نيتريت ← حمض النيتروز HNO₂، كبريتيت ← حمض الكبريتوز H₂SO₃).
+            </li>
+          </ul>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>HClO₄</th>
+                  <th>HClO₃</th>
+                  <th>HClO₂</th>
+                  <th>HClO</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>حمض البيركلوريك</td>
+                  <td>حمض الكلوريك</td>
+                  <td>حمض الكلوروز</td>
+                  <td>حمض الهيبوكلوروز</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card extra-card">
+          <div class="card-title"><span class="dot gold"></span>معلومات إضافية قد تفيدك في الاختبار</div>
+          <ul>
+            <li><strong>فخ شائع في الاختبار:</strong> يخلط كثير من الطلاب بين <strong>HCl</strong> (حمض الهيدروكلوريك) و<strong>HClO₃</strong> (حمض الكلوريك). القاعدة الذهبية: <em>وجود الأكسجين في الحمض يمنع استخدام كلمة «هيدرو» نهائياً</em>.</li>
+            <li><strong>تذكّر العلاقة العكسية في الحروف:</strong> الأيون الأكثر أكسجينًا (ـات) يأخذ (ـيك)، والأقل أكسجينًا (ـيت) يأخذ (ـوز).</li>
+          </ul>
+        </div>
+
+        <!-- LESSON 3 -->
+        <div class="lesson-banner" id="lesson-3">
+          <h2>الدرس الثالث: التراكيب الجزيئية</h2>
+          <span>لويس، الرنين، والاستثناءات</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>تركيب لويس، الرنين، والرابطة التناسقية</div>
+          <ul>
+            <li><strong>الصيغة البنائية:</strong> نموذج جزيئي يستخدم الرموز والروابط لتوضيح مواقع الذرات النسبية وطريقة ارتباطها.</li>
+            <li><strong>خطوات رسم تركيب لويس:</strong>
+              1) تحديد الذرة المركزية (الأقل كهروسالبية وغالباً الوحيدة، والهيدروجين طرفي دائماً).
+              2) حساب مجموع إلكترونات التكافؤ (<strong>نضيف</strong> إلكترونات بعدد الشحنة السالبة، و<strong>نطرح</strong> بعدد الشحنة الموجبة).
+              3) ربط الذرات الطرفية بالمركزية بروابط أحادية، ثم إكمال الثمانية للذرات الطرفية، ثم وضع المتبقي على الذرة المركزية، وتكوين روابط متعددة إذا احتاجت المركزية.
+            </li>
+            <li><strong>الرنين (Resonance):</strong> حالة تحدث عندما يمكن رسم أكثر من تركيب لويس صحيح للجزيء أو الأيون نفسه بتغيير مواقع أزواج الإلكترونات فقط دون تغيير مواقع الذرات (مثل <strong>NO₃⁻</strong> و <strong>CO₃²⁻</strong> و <strong>O₃</strong>).</li>
+            <li><strong>الرابطة التساهمية التناسقية:</strong> رابطة تتكون عندما تقدم إحدى الذرتين زوجاً كاملاً من الإلكترونات (مانحة) لتشارك به ذرة أو أيون آخر بحاجة إلى إلكترونين (مستقبلة)، مثل <strong>NH₄⁺</strong> و <strong>H₃O⁺</strong> وتفاعل <strong>NH₃ مع BF₃</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>استثناءات القاعدة الثمانية الثلاثة</div>
+          <ul>
+            <li><strong>1. العدد الفردي من إلكترونات التكافؤ:</strong> مثل ثاني أكسيد النيتروجين <strong>NO₂</strong> (17 إلكترون تكافؤ) و <strong>ClO₂</strong> و <strong>NO</strong>.</li>
+            <li><strong>2. الاستقرار بأقل من 8 إلكترونات:</strong> مثل البورون في <strong>BH₃</strong> و <strong>BF₃</strong> (يستقر بـ 6 إلكترونات)، والبريليوم في <strong>BeCl₂</strong> (يستقر بـ 4 إلكترونات).</li>
+            <li><strong>3. الاستقرار بأكثر من 8 إلكترونات (توسع مستوى التكافؤ):</strong> يحدث في عناصر الدورة الثالثة فأعلى لوجود مستويات d الفرعية الفارغة، مثل <strong>PCl₅</strong> (10 إلكترونات) و <strong>SF₆</strong> (12 إلكتروناً).</li>
+          </ul>
+        </div>
+
+        <div class="card extra-card">
+          <div class="card-title"><span class="dot gold"></span>معلومات إضافية قد تفيدك في الاختبار</div>
+          <ul>
+            <li><strong>لماذا لا يتوسع النيتروجين أو الأكسجين لأكثر من 8 إلكترونات؟</strong> لأنهما في الدورة الثانية من الجدول الدوري، والمستوى الرئيسي الثاني لا يحتوي على مستويات فرعية من النوع (d) لاستقبال إلكترونات إضافية.</li>
+            <li><strong>تأثير الرنين على طول الرابطة:</strong> في جزيء الأوزون (O₃) أو أيون النترات (NO₃⁻)، أطوال الروابط متساوية تماماً ووسط بين الرابطة الأحادية والثنائية؛ لأن التركيب الفعلي هو هجين رنيني متوسط.</li>
+          </ul>
+        </div>
+
+        <!-- LESSON 4 -->
+        <div class="lesson-banner" id="lesson-4">
+          <h2>الدرس الرابع: أشكال الجزيئات</h2>
+          <span>نموذج VSEPR والتهجين</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>نموذج VSEPR والجدول الشامل لأشكال الجزيئات</div>
+          <ul>
+            <li><strong>نموذج VSEPR (التنافر بين أزواج إلكترونات التكافؤ):</strong> يعتمد على الترتيب الهندسي الذي يقلل التنافر بين أزواج الإلكترونات الرابطة وغير الرابطة حول الذرة المركزية إلى أقصى حد.</li>
+            <li><strong>التهجين:</strong> عملية خلط المستويات الفرعية لتكوين مستويات مهجنة جديدة متماثلة في الشكل والطاقة.</li>
+          </ul>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>الشكل الهندسي</th>
+                  <th>الأزواج الرابطة</th>
+                  <th>الأزواج غير الرابطة</th>
+                  <th>نوع التهجين</th>
+                  <th>مقدار الزاوية</th>
+                  <th>أمثلة مشهورة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>خطي</td><td>2</td><td>0</td><td>sp</td><td>180°</td><td>BeCl₂ , CO₂</td></tr>
+                <tr><td>مثلث مستوٍ</td><td>3</td><td>0</td><td>sp²</td><td>120°</td><td>BF₃ , AlCl₃</td></tr>
+                <tr><td>رباعي الأوجه منتظم</td><td>4</td><td>0</td><td>sp³</td><td>109.5°</td><td>CH₄ , CCl₄</td></tr>
+                <tr><td>مثلث هرمي</td><td>3</td><td>1</td><td>sp³</td><td>107.3°</td><td>NH₃ , PH₃</td></tr>
+                <tr><td>منحني</td><td>2</td><td>2</td><td>sp³</td><td>104.5°</td><td>H₂O</td></tr>
+                <tr><td>ثنائي الهرم مثلثي</td><td>5</td><td>0</td><td>sp³d</td><td>90° و 120°</td><td>PCl₅</td></tr>
+                <tr><td>ثماني الأوجه</td><td>6</td><td>0</td><td>sp³d²</td><td>90°</td><td>SF₆</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>الأشكال الهندسية التخطيطية للجزيئات</div>
+          <div class="shapes-grid" id="vsepr-gallery"></div>
+          <div class="legend">الدائرة الذهبية: الذرة المركزية &nbsp;|&nbsp; الدائرة الزرقاء: ذرة طرفية &nbsp;|&nbsp; الدائرة البيضاء المفرغة: زوج إلكترونات غير رابط</div>
+        </div>
+
+        <div class="card extra-card">
+          <div class="card-title"><span class="dot gold"></span>معلومات إضافية قد تفيدك في الاختبار</div>
+          <ul>
+            <li><strong>تعليل مهم يتكرر في الاختبارات:</strong> جزيئات <strong>CH₄</strong> و <strong>NH₃</strong> و <strong>H₂O</strong> جميعها تملك 4 أزواج إلكترونية حول الذرة المركزية وتهجينها <strong>sp³</strong>، لكن الزاوية تقل بالترتيب (109.5° ثم 107.3° ثم 104.5°) لأن <strong>الزوج غير الرابط يشغل حيزاً فراغياً أكبر من الزوج الرابط</strong> فيضغط على الروابط ويقرّبها من بعضها.</li>
+            <li><strong>قاعدة حساب التهجين السريعة:</strong> اجمع (عدد الذرات المرتبطة بالمركزية + عدد الأزواج الحرة على المركزية): إذا كان المجموع 2 فالتهجين sp، وإذا 3 فـ sp²، وإذا 4 فـ sp³، وإذا 5 فـ sp³d، وإذا 6 فـ sp³d².</li>
+          </ul>
+        </div>
+
+        <!-- LESSON 5 -->
+        <div class="lesson-banner" id="lesson-5">
+          <h2>الدرس الخامس: الكهروسالبية والقطبية</h2>
+          <span>أنواع الروابط، القطبية، والقوى بين الجزيئية</span>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>الكهروسالبية وجدول نوع الرابطة</div>
+          <ul>
+            <li><strong>الكهروسالبية:</strong> تشير إلى القدرة النسبية للذرة على جذب إلكترونات الرابطة الكيميائية.</li>
+            <li><strong>تدرج الكهروسالبية:</strong> تزداد عند الانتقال من اليسار إلى اليمين عبر الدورة، وتقل من أعلى إلى أسفل عبر المجموعة. أعلى العناصر كهروسالبية هو <strong>الفلور (F = 3.98)</strong> وأقلها <strong>الفرانسيوم (Fr = 0.7)</strong>.</li>
+            <li><strong>الرابطة التساهمية غير القطبية:</strong> تتساوى فيها الذرتان في جذب الإلكترونات فتتوزع بالتساوي.</li>
+            <li><strong>الرابطة التساهمية القطبية:</strong> تنجذب الإلكترونات نحو الذرة الأعلى كهروسالبية فتكتسب شحنة جزئية سالبة (δ−)، وتكتسب الأخرى شحنة جزئية موجبة (δ+).</li>
+          </ul>
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>فرق الكهروسالبية بين الذرتين</th>
+                  <th>نوع الرابطة المتوقعة (حسب الكتاب المدرسي)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>أكبر من 1.7 (&gt; 1.7)</td><td>أيونية غالباً</td></tr>
+                <tr><td>من 0.4 إلى 1.7 (0.4 – 1.7)</td><td>تساهمية قطبية</td></tr>
+                <tr><td>أقل من 0.4 (&lt; 0.4)</td><td>تساهمية غالباً</td></tr>
+                <tr><td>صفر (0)</td><td>تساهمية غير قطبية</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span class="dot"></span>قطبية الجزيء والقوى بين الجزيئية</div>
+          <ul>
+            <li><strong>الفرق بين الرابطة القطبية والجزيء القطبي:</strong>
+              <br>• الجزيء المتماثل هندسياً مثل <strong>CO₂</strong> (الخطي) و <strong>CCl₄</strong> (رباعي الأوجه المنتظم) يكون <strong>جزيئاً غير قطبي</strong> رغم أن روابطه قطبية؛ لأن العزوم القطبية المتساوية والمتعاكسة يلغي بعضها بعضاً.
+              <br>• الجزيء غير المتماثل مثل <strong>H₂O</strong> (المنحني) و <strong>NH₃</strong> (الهرمي) يكون <strong>جزيئاً قطبياً</strong> لعدم تلاشي العزوم.
+            </li>
+            <li><strong>القوى بين الجزيئية (من الأضعف للأقوى):</strong>
+              1) <strong>قوى التشتت (لندن):</strong> قوى مؤقتة ناتجة عن حركة الإلكترونات، توجد في جميع الجزيئات وهي الوحيدة في الجزيئات غير القطبية.
+              2) <strong>قوى ثنائية القطب:</strong> تجاذب بين الأقطاب المختلفة في الجزيئات القطبية.
+              3) <strong>الرابطة الهيدروجينية:</strong> أقواها، تحدث عندما يرتبط الهيدروجين بذرة صغيرة وعالية الكهروسالبية وهي <strong>الفلور (F) أو الأكسجين (O) أو النيتروجين (N)</strong>.
+            </li>
+            <li><strong>قاعدة الذائبية:</strong> «الشبيه يذيب الشبيه»؛ فالمذيبات القطبية (كالماء) تذيب المركبات القطبية والأيونية، والمذيبات غير القطبية (كالبنزين و CCl₄) تذيب المركبات غير القطبية كالزيوت.</li>
+          </ul>
+        </div>
+
+        <div class="card extra-card">
+          <div class="card-title"><span class="dot gold"></span>معلومات إضافية قد تفيدك في الاختبار</div>
+          <ul>
+            <li><strong>لماذا درجة غليان الماء (H₂O = 100°C) أعلى بكثير من كبريتيد الهيدروجين (H₂S = -60°C)؟</strong> لأن جزيئات الماء ترتبط بروابط هيدروجينية قوية، بينما جزيئات H₂S ترتبط بقوى ثنائية القطب الأضعف بكثير.</li>
+            <li><strong>كيف تحكم على قطبية الجزيء في ثوانٍ؟</strong> إذا وُجد زوج إلكترونات حر على الذرة المركزية (مثل الماء والأمونيا) فالجزيء <strong>قطبي غالباً</strong>؛ وإذا لم يوجد زوج حر وكانت الذرات الطرفية متماثلة تماماً (مثل CH₄ و CO₂ و BF₃) فالجزيء <strong>غير قطبي</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz1-view" class="view-section"></section>
+    <section id="quiz2-view" class="view-section"></section>
+    <section id="quiz3-view" class="view-section"></section>
+  </main>
+
+  <script>
+    const makeQ = (q, opts, ans, exp) => ({ q, opts, ans, exp });
+
+    const QUIZ_BANK = {
+      1: [
+        makeQ("الرابطة الكيميائية التي تنتج عن مشاركة الذرتين بزوج إلكتروني واحد أو أكثر تُسمى:", ["الرابطة الأيونية", "الرابطة التساهمية", "الرابطة الفلزية", "الرابطة الهيدروجينية"], 1, "الرابطة التساهمية تقوم على تشارك إلكترونات التكافؤ بين الذرات."),
+        makeQ("كم عدد إلكترونات التكافؤ التي تشارك في تكوين الرابطة التساهمية الثلاثية؟", ["2 إلكترون", "4 إلكترونات", "6 إلكترونات", "8 إلكترونات"], 2, "الرابطة الثلاثية تتكون من 3 أزواج مشتركة = 6 إلكترونات."),
+        makeQ("أي من الجزيئات الآتية لا يوجد في الطبيعة على هيئة جزيء ثنائي الذرة؟", ["N₂", "O₂", "He₂", "Cl₂"], 2, "الهيليوم غاز نبيل مستقر أحادي الذرة، بينما N₂ و O₂ و Cl₂ جزيئات ثنائية الذرة."),
+        makeQ("تتكون رابطة باي (π) نتيجة تداخل مستويات التكافؤ الفرعية تداخلاً:", ["رأسياً (محورياً)", "جانبياً (جنباً إلى جنب)", "كروياً", "أيونيّاً"], 1, "رابطة باي تنتج عن التداخل الجانبي لمستويات p المتوازية."),
+        makeQ("كم عدد روابط سيجما (σ) وروابط باي (π) في جزيء النيتروجين (N₂)؟", ["1 سيجما و 2 باي", "2 سيجما و 1 باي", "3 سيجما و 0 باي", "0 سيجما و 3 باي"], 0, "الرابطة الثلاثية تتكون دائماً من رابطة سيجما واحدة ورابطتي باي."),
+        makeQ("أي الروابط الآتية هي الأقصر طولاً والأعلى في طاقة التفكيك؟", ["C–C", "C=C", "C≡C", "جميعها متساوية"], 2, "كلما زادت رتبة الرابطة قصر طولها وزادت قوتها وطاقة تفكيكها."),
+        makeQ("يُعد التفاعل الكيميائي طارداً للطاقة إذا كانت:", ["طاقة تفكيك روابط المتفاعلات أكبر من طاقة تكوين روابط النواتج", "طاقة تكوين روابط النواتج أكبر من طاقة تفكيك روابط المتفاعلات", "طاقة التفكيك تساوي الصفر", "الروابط في النواتج أيونية فقط"], 1, "عندما تنبعث طاقة عند تكوين الروابط الجديدة أكبر من الطاقة الممتصة لكسر القديمة يكون التفاعل طارداً."),
+        makeQ("أي الخواص الآتية تميّز المركبات التساهمية الجزيئية في الحالة الصلبة؟", ["صلبة جداً ودرجة انصهارها مرتفعة", "لينة ودرجة انصهارها منخفضة ورديئة التوصيل للكهرباء", "توصل الكهرباء في الحالة الصلبة", "تذوب جميعها في الماء وتتفكك لأيونات"], 1, "ضعف القوى بين الجزيئات يجعلها لينة وذات درجات انصهار وغليان منخفضة."),
+        makeQ("يصنّف كل من الألماس والكوارتز (SiO₂) ضمن المواد الصلبة:", ["الأيونية", "الفلزية", "التساهمية الشبكية", "الجزيئية اللينة"], 2, "ترتبط ذراتها بشبكة متماسكة من الروابط التساهمية القوية فتكون صلبة جداً."),
+        makeQ("ما الاسم العلمي الصحيح للمركب الجزيئي (N₂O₄)؟", ["أكسيد النيتروجين", "رباعي أكسيد ثنائي النيتروجين", "ثنائي أكسيد رباعي النيتروجين", "رابع نيتريد الأكسجين"], 1, "يُسمى العنصر الثاني أولاً مع البادئة (رباعي أكسيد) ثم الأول (ثنائي النيتروجين)."),
+        makeQ("ما الصيغة الكيميائية لمركب «خماسي كلوريد الفوسفور»؟", ["P₅Cl", "PCl₅", "P₂Cl₅", "PCl₃"], 1, "الفوسفور ذرة واحدة (لا يُكتب أحادي) والكلور 5 ذرات (خماسي)."),
+        makeQ("تُحذف البادئة العددية «أحادي» عند تسمية المركبات الجزيئية الثنائية من:", ["العنصر الأول فقط", "العنصر الثاني فقط", "كلا العنصرين دائماً", "المركبات التي تحتوي على الكربون فقط"], 0, "مثل CO يُسمى أول أكسيد الكربون وليس أول أكسيد أحادي الكربون."),
+        makeQ("ما الاسم الشائع للمركب (NH₃)؟", ["الهيدرازين", "الأمونيا", "أكسيد النيتروس", "الميثان"], 1, "NH₃ هو الأمونيا، بينما N₂H₄ هو الهيدرازين."),
+        makeQ("ما الصيغة الكيميائية لمركب «الهيدرازين»؟", ["NH₃", "N₂H₄", "N₂O", "HNO₃"], 1, "الهيدرازين صيغته N₂H₄."),
+        makeQ("ما الاسم الصحيح للحمض الثنائي (H₂S) عند ذوبانه في الماء؟", ["حمض الكبريتيك", "حمض الكبريتوز", "حمض الهيدروكبريتيك", "حمض الكبريت"], 2, "الحمض الثنائي الخالي من الأكسجين يبدأ بـ (هيدرو) وينتهي بـ (ـيك)."),
+        makeQ("إذا انتهى اسم الأيون الأكسجيني بالمقطع (ـات) مثل أيون النترات (NO₃⁻)، فإن اسم الحمض الناتج هو:", ["حمض الهيدرونيتريك", "حمض النيتريك", "حمض النيتروز", "حمض النيترات"], 1, "تُستبدل اللاحقة (ـات) باللاحقة (ـيك) دون إضافة كلمة هيدرو."),
+        makeQ("ما الصيغة الكيميائية لحمض الكبريتوز؟", ["H₂SO₄", "H₂SO₃", "H₂S", "HSO₃"], 1, "الكبريتوز مشتق من أيون الكبريتيت (SO₃²⁻) فيكون H₂SO₃."),
+        makeQ("ما الاسم الصحيح للحمض (HClO)؟", ["حمض الهيدروكلوريك", "حمض الكلوريك", "حمض الكلوروز", "حمض الهيبوكلوروز"], 3, "HClO مشتق من أيون الهيبوكلوريت، فتتحول (ـيت) إلى (ـوز) مع بقاء (هيبو)."),
+        makeQ("أي الأحماض الآتية يُعد حمضاً ثنائياً؟", ["HNO₃", "H₂CO₃", "HBr", "HClO₄"], 2, "HBr يتكون من الهيدروجين وعنصر واحد آخر فقط دون أكسجين."),
+        makeQ("العلاقة بين طول الرابطة التساهمية وقوتها هي علاقة:", ["طردية", "عكسية", "ثابتة لا تتغير", "لا توجد علاقة بينهما"], 1, "كلما قصر طول الرابطة اقتربت النواتان وزاد التجاذب فأصبحت الرابطة أقوى.")
+      ],
+      2: [
+        makeQ("النموذج الجزيئي الذي يستخدم الرموز والروابط لتوضيح مواقع الذرات وطريقة ارتباطها هو:", ["الصيغة الأولية", "الصيغة البنائية", "المعادلة الأيونية", "التوزيع الإلكتروني"], 1, "الصيغة البنائية تُظهر ترتيب الذرات والروابط بينها."),
+        makeQ("عند رسم تركيب لويس لجزيء يحتوي على الهيدروجين (H)، فإن ذرة الهيدروجين تكون:", ["ذرة مركزية دائماً", "ذرة طرفية دائماً", "مرتبطة برابطة ثنائية", "محاطة بـ 8 إلكترونات"], 1, "الهيدروجين يكوّن رابطة واحدة فقط ويكتفي بإلكترونين، لذا لا يكون مركزياً أبداً."),
+        makeQ("كم يبلغ العدد الكلي لإلكترونات التكافؤ في أيون الأمونيوم (NH₄⁺)؟ (علماً أن N=5 و H=1)", ["8 إلكترونات", "9 إلكترونات", "10 إلكترونات", "7 إلكترونات"], 0, "المجموع = 5 + (4 × 1) − 1 (بسبب الشحنة +1) = 8 إلكترونات."),
+        makeQ("الحالة التي يمكن فيها رسم أكثر من تركيب لويس صحيح للجزيء نفسه بتغيير مواقع الأزواج الإلكترونية تُسمى:", ["التهجين", "الرنين", "القطبية", "التأين"], 1, "الرنين هو تعدد تراكيب لويس الصحيحة لنفس ترتيب الذرات."),
+        makeQ("أي الجزيئات أو الأيونات الآتية يمتلك أشكال رنين؟", ["CH₄", "H₂O", "NO₃⁻", "NH₃"], 2, "أيون النترات NO₃⁻ يحتوي على رابطة ثنائية ورابطتين أحاديتين تتبادل المواقع بالرنين."),
+        makeQ("تتكون الرابطة التساهمية التناسقية عندما:", ["تتشارك ذرتان بإلكترون واحد من كل ذرة", "تقدم ذرة واحدة زوجاً من الإلكترونات لتشارك به ذرة أخرى محتاجة", "تنتقل الإلكترونات كلياً من فلز إلى لافلز", "تتداخل مستويات s مع d"], 1, "في الرابطة التناسقية يكون مصدر زوج الإلكترونات المشترك ذرة واحدة (مانحة)."),
+        makeQ("أي من الجزيئات الآتية يستقر بأقل من 8 إلكترونات حول الذرة المركزية؟", ["PCl₅", "SF₆", "BF₃", "NH₃"], 2, "ذرة البورون في BF₃ تستقر بـ 6 إلكترونات تكافؤ فقط."),
+        makeQ("كم عدد إلكترونات التكافؤ حول ذرة الفوسفور المركزية في جزيء (PCl₅)؟", ["6 إلكترونات", "8 إلكترونات", "10 إلكترونات", "12 إلكتروناً"], 2, "ترتبط ذرة الفوسفور بـ 5 ذرات كلور، أي 5 أزواج = 10 إلكترونات (توسع الثمانية)."),
+        makeQ("يُعد جزيء ثاني أكسيد النيتروجين (NO₂) استثناءً من قاعدة الثمانية بسبب:", ["وجود عدد فردي من إلكترونات التكافؤ (17)", "وجود 12 إلكتروناً حول النيتروجين", "استقراره بـ 4 إلكترونات فقط", "عدم وجود روابط تساهمية فيه"], 0, "مجموع إلكترونات التكافؤ في NO₂ هو 5 + 12 = 17 (عدد فردي)."),
+        makeQ("على أي مبدأ يعتمد نموذج (VSEPR) في تحديد أشكال الجزيئات؟", ["زيادة التجاذب بين الإلكترونات", "تقليل التنافر بين أزواج إلكترونات التكافؤ إلى أقصى حد", "تساوي أعداد البروتونات", "اختلاف الكتل الذرية"], 1, "تترتب أزواج الإلكترونات حول الذرة المركزية بحيث تكون أبعد ما يمكن لتقليل التنافر."),
+        makeQ("ما الشكل الهندسي ومقدار الزاوية في جزيء كلوريد البريليوم (BeCl₂)؟", ["خطي، 180°", "منحني، 104.5°", "مثلث مستوٍ، 120°", "مثلث هرمي، 107.3°"], 0, "BeCl₂ يملك زوجين رابطين ولا يملك أزواجاً غير رابطة، فيكون خطياً بزاوية 180°."),
+        makeQ("ما نوع التهجين في الذرة المركزية لجزيء الميثان (CH₄)؟", ["sp", "sp²", "sp³", "sp³d"], 2, "يحيط بالكربون 4 أزواج رابطة، فيكون التهجين من النوع sp³."),
+        makeQ("ما الشكل الهندسي لجزيء الأمونيا (NH₃) ومقدار زاوية الرابطة فيه؟", ["رباعي الأوجه، 109.5°", "مثلث هرمي، 107.3°", "منحني، 104.5°", "مثلث مستوٍ، 120°"], 1, "يحتوي NH₃ على 3 أزواج رابطة وزوج واحد غير رابط، فشكله مثلث هرمي وزاويته 107.3°."),
+        makeQ("لماذا تقل زاوية الرابطة في جزيء الماء (104.5°) عن الزاوية في الميثان (109.5°)؟", ["لأن الماء يحتوي على زوجين غير رابطين يضغطان على الروابط", "لأن تهجين الماء sp", "لأن الهيدروجين أكبر حجماً من الكربون", "لأن الماء جزيء خطي"], 0, "الأزواج غير الرابطة تشغل حيزاً أكبر وتتنافر بقوة أكبر فتقلص الزاوية."),
+        makeQ("ما الشكل الهندسي لجزيء سداسي فلوريد الكبريت (SF₆) ونوع تهجينه؟", ["ثنائي الهرم مثلثي، sp³d", "ثماني الأوجه، sp³d²", "رباعي الأوجه، sp³", "مثلث مستوٍ، sp²"], 1, "6 أزواج رابطة حول الكبريت تعطي شكل ثماني الأوجه وتهجين sp³d²."),
+        makeQ("ما الشكل الهندسي لجزيء ثاني أكسيد الكربون (CO₂)؟", ["منحني", "خطي", "مثلث مستوٍ", "مثلث هرمي"], 1, "لا توجد أزواج حرة على ذرة الكربون المركزية في CO₂، لذا يكون شكله خطياً بزاوية 180°."),
+        makeQ("أي الجزيئات الآتية له شكل «مثلث مستوٍ» وزاوية 120°؟", ["NH₃", "H₂O", "AlCl₃", "PCl₅"], 2, "AlCl₃ يمتلك 3 أزواج رابطة و 0 أزواج غير رابطة، فشكله مثلث مستوٍ."),
+        makeQ("كم عدد الأزواج غير الرابطة (الحرة) على ذرة الأكسجين في جزيء الماء (H₂O)؟", ["0", "1", "2", "3"], 2, "الأكسجين يرتبط بذرتي هيدروجين ويتبقى عليه زوجان غير رابطين."),
+        makeQ("ما نوع التهجين في جزيء خماسي كلوريد الفوسفور (PCl₅)؟", ["sp²", "sp³", "sp³d", "sp³d²"], 2, "5 مناطق إلكترونية حول الفوسفور تقابل التهجين sp³d."),
+        makeQ("تستطيع عناصر الدورة الثالثة فأعلى التوسع لأكثر من 8 إلكترونات بسبب وجود مستويات فرعية فارغة من النوع:", ["s", "p", "d", "f"], 2, "وجود أفلاك d الفارغة في المستوى الثالث وما فوق يسمح باستيعاب إلكترونات إضافية.")
+      ],
+      3: [
+        makeQ("القدرة النسبية للذرة على جذب إلكترونات الرابطة الكيميائية تُعرّف بـ:", ["طاقة التأين", "الكهروسالبية", "الألفة الإلكترونية", "نصف القطر الذري"], 1, "هذا هو التعريف الدقيق للكهروسالبية في الكتاب المدرسي."),
+        makeQ("أي العناصر الآتية يمتلك أعلى قيمة كهروسالبية في الجدول الدوري؟", ["الأكسجين (O)", "الكلور (Cl)", "الفلور (F)", "النيتروجين (N)"], 2, "الفلور (F) هو الأعلى كهروسالبية بقيمة 3.98."),
+        makeQ("عند الانتقال من اليسار إلى اليمين عبر الدورة الواحدة في الجدول الدوري، فإن قيم الكهروسالبية:", ["تقل تدريجياً", "تزداد تدريجياً", "تبقى ثابتة", "تصبح صفراً"], 1, "تزداد الكهروسالبية عبر الدورة من اليسار إلى اليمين وتقل عبر المجموعة من أعلى لأسفل."),
+        makeQ("إذا كان الفرق في الكهروسالبية بين ذرتين يساوي (1.1)، فإن الرابطة المتكونة بينهما هي:", ["أيونية غالباً", "تساهمية قطبية", "تساهمية غير قطبية", "فلزية"], 1, "الفرق بين 0.4 و 1.7 يعطي رابطة تساهمية قطبية."),
+        makeQ("وفقاً لجدول الكتاب المدرسي، إذا كان فرق الكهروسالبية أكبر من (1.7) فإن الرابطة تكون:", ["تساهمية غير قطبية", "تساهمية قطبية", "أيونية غالباً", "تناسقية"], 2, "الفرق الأكبر من 1.7 يُصنف كرابطة أيونية غالباً."),
+        makeQ("أي من الجزيئات الآتية يحتوي على روابط قطبية، ومع ذلك يُعد «جزيئاً غير قطبي»؟", ["H₂O", "NH₃", "CCl₄", "HCl"], 2, "جزيء CCl₄ رباعي الأوجه منتظم ومتماثل، فتُلغي العزوم القطبية بعضها بعضاً."),
+        makeQ("يُعد جزيء الماء (H₂O) جزيئاً قطبياً بسبب:", ["تساوي كهروسالبية الهيدروجين والأكسجين", "شكله المنحني غير المتماثل الذي يمنع تلاشي العزوم", "عدم وجود أزواج حرة فيه", "كون روابطه أيونية"], 1, "الشكل المنحني يجعل محصلة العزوم القطبية لا تساوي صفراً."),
+        makeQ("تتكون الرابطة الهيدروجينية بين جزيئات المركبات التي يرتبط فيها الهيدروجين بذرة:", ["كربون أو كبريت", "فلور أو أكسجين أو نيتروجين", "كلور أو بروم", "صوديوم أو بوتاسيوم"], 1, "تتطلب الرابطة الهيدروجينية ارتباط H بذرة عالية الكهروسالبية وصغيرة الحجم (F أو O أو N)."),
+        makeQ("القوى الوحيدة التي تربط بين جزيئات الكلور (Cl₂) غير القطبية هي:", ["الرابطة الهيدروجينية", "قوى ثنائية القطب", "قوى التشتت (لندن)", "الروابط الأيونية"], 2, "الجزيئات غير القطبية تتجاذب فيما بينها بقوى التشتت (لندن) فقط."),
+        makeQ("تُفسر قاعدة الذائبية «الشبيه يذيب الشبيه» أن الزيت (غير القطبي) يذوب جيداً في:", ["الماء (H₂O)", "رابع كلوريد الكربون (CCl₄)", "حمض الهيدروكلوريك المخفف", "محلول ملح الطعام"], 1, "الزيت غير قطبي، لذا يذوب في المذيبات غير القطبية مثل CCl₄ ولا يذوب في الماء القطبي."),
+        makeQ("أي من المركبات الآتية تتوقع أن تكون درجة غليانه هي الأعلى؟", ["CH₄", "H₂S", "H₂O", "Cl₂"], 2, "وجود الروابط الهيدروجينية القوية بين جزيئات الماء يرفع درجة غليانه بشكل ملحوظ."),
+        makeQ("في الرابطة التساهمية القطبية (H–Cl)، أي الذرتين تحمل شحنة جزئية سالبة (δ−)؟", ["الهيدروجين (H)", "الكلور (Cl)", "كلاهما يحمل شحنة موجبة", "لا توجد شحنات جزئية"], 1, "الكلور أعلى كهروسالبية من الهيدروجين فيجذب الإلكترونات نحوه ويكتسب (δ−)."),
+        makeQ("الفرق في الكهروسالبية في جزيء الأكسجين (O₂) يساوي:", ["0", "0.4", "1.7", "3.44"], 0, "الذرتان متماثلتان في النوع، فالفرق في الكهروسالبية بينهما يساوي صفراً (رابطة غير قطبية)."),
+        makeQ("أي من المركبات الآتية مادة صلبة تساهمية شبكية؟", ["السكر", "الشمع", "الكوارتز (SiO₂)", "اليود"], 2, "الكوارتز والألماس من المواد الصلبة التساهمية الشبكية."),
+        makeQ("عدد روابط سيجما (σ) وباي (π) في جزيء ثاني أكسيد الكربون (O=C=O) هو:", ["2 سيجما و 2 باي", "4 سيجما و 0 باي", "2 سيجما و 1 باي", "1 سيجما و 2 باي"], 0, "يحتوي CO₂ على رابطتين ثنائيتين؛ كل رابطة ثنائية فيها 1σ و 1π، فالمجموع 2σ و 2π."),
+        makeQ("الاسم الصحيح للحمض (H₃PO₄) هو:", ["حمض الهيدروفوسفوريك", "حمض الفوسفوروز", "حمض الفوسفوريك", "حمض الفوسفات"], 2, "مشتق من أيون الفوسفات (PO₄³⁻) فتتحول (ـات) إلى (ـيك)."),
+        makeQ("الجزيء الذي له شكل «مثلث هرمي» من بين الآتي هو:", ["BF₃", "CH₄", "PH₃", "CO₂"], 2, "الفوسفور في المجموعة 15 مثل النيتروجين، فله 3 أزواج رابطة وزوج حر وشكله مثلث هرمي."),
+        makeQ("أي المركبات الآتية يمثل استثناءً من قاعدة الثمانية لوجود 12 إلكتروناً حول الذرة المركزية؟", ["BF₃", "NO₂", "SF₆", "BeCl₂"], 2, "ذرة الكبريت في SF₆ تحاط بـ 6 أزواج من الإلكترونات = 12 إلكتروناً."),
+        makeQ("عندما تتحد الأمونيا (NH₃) مع أيون الهيدروجين (H⁺) لتكوين (NH₄⁺)، فإن نوع الرابطة الجديدة المتكونة هو:", ["أيونية", "تناسقية", "فلزية", "هيدروجينية"], 1, "تمنح ذرة النيتروجين زوجها الحر لأيون الهيدروجين الفارغ فتتكون رابطة تناسقية."),
+        makeQ("أقل العناصر كهروسالبية في الجدول الدوري هو:", ["الفلور (F)", "الأكسجين (O)", "الفرانسيوم (Fr)", "الهيدروجين (H)"], 2, "الفرانسيوم يقع أسفل يسار الجدول الدوري ويمتلك أقل قيمة كهروسالبية (0.7).")
+      ]
+    };
+
+    const STATE = {};
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+      document.getElementById(tabId + '-view').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function jumpTo(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        const y = el.getBoundingClientRect().top + window.scrollY - 75;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    }
+
+    function downloadSummary() {
+      const summaryHTML = document.getElementById('summary-content').innerHTML;
+      const styles = document.querySelector('style').innerHTML;
+      const standalonePage = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ملخص الوحدة الرابعة: الروابط التساهمية - كيمياء 2-1</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>${styles}</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="badge">كيمياء 2-1 · الصف الثاني الثانوي · الوحدة الرابعة</div>
+    <h1>ملخص الروابط التساهمية — الدروس الخمسة</h1>
+    <p>نسخة ملخص مستقلة للمذاكرة والمراجعة السريعة</p>
+  </header>
+  <main class="container">
+    ${summaryHTML}
+  </main>
+</body>
+</html>`;
+
+      const blob = new Blob([standalonePage], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ملخص_الروابط_التساهمية_كيمياء_2-1.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function initQuiz(quizNum, shuffle = false) {
+      const indices = QUIZ_BANK[quizNum].map((_, i) => i);
+      if (shuffle) {
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [indices[i], indices[j]] = [indices[j], indices[i]];
+        }
+      }
+      STATE[quizNum] = {
+        order: indices,
+        answers: {},
+        submitted: false
+      };
+      renderQuiz(quizNum);
+    }
+
+    function renderQuiz(quizNum) {
+      const st = STATE[quizNum];
+      const questions = QUIZ_BANK[quizNum];
+      const total = questions.length;
+      const answeredCount = Object.keys(st.answers).length;
+      const pct = Math.round((answeredCount / total) * 100);
+      const titles = {
+        1: "الاختبار الأول: الرابطة التساهمية وتسمية الجزيئات (20 سؤالاً)",
+        2: "الاختبار الثاني: التراكيب الجزيئية وأشكال الجزيئات (20 سؤالاً)",
+        3: "الاختبار الثالث: الكهروسالبية والقطبية ومراجعة الوحدة (20 سؤالاً)"
+      };
+
+      let html = `
+        <div class="quiz-header-card">
+          <div class="quiz-top-row">
+            <h2>${titles[quizNum]}</h2>
+            <span class="quiz-counter">تم حل ${answeredCount} من ${total}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+
+      if (st.submitted) {
+        let score = 0;
+        questions.forEach((item, idx) => {
+          if (st.answers[idx] === item.ans) score++;
+        });
+        const finalPct = Math.round((score / total) * 100);
+        let msg = finalPct >= 90 ? "ممتاز جداً! جاهز للاختبار بقوة." :
+                  finalPct >= 75 ? "أداء رائع! راجع الأخطاء البسيطة لتصل للدرجة الكاملة." :
+                  "بداية جيدة! راجع الشرح تحت كل سؤال وأعد المحاولة.";
+        html += `
+          <div class="score-card">
+            <div class="score-num">النتيجة: ${score} / ${total} (${finalPct}%)</div>
+            <p>${msg}</p>
+          </div>
+        `;
+      }
+
+      st.order.forEach((qIdx, displayIdx) => {
+        const item = questions[qIdx];
+        html += `
+          <div class="q-card">
+            <span class="q-num">السؤال ${displayIdx + 1}</span>
+            <div class="q-text">${item.q}</div>
+        `;
+
+        item.opts.forEach((optText, optIdx) => {
+          let cls = "opt-btn";
+          if (st.submitted) {
+            if (optIdx === item.ans) cls += " correct";
+            else if (st.answers[qIdx] === optIdx) cls += " wrong";
+          } else if (st.answers[qIdx] === optIdx) {
+            cls += " selected";
+          }
+
+          html += `
+            <button class="${cls}" ${st.submitted ? "disabled" : ""} onclick="selectAnswer(${quizNum}, ${qIdx}, ${optIdx})">
+              ${optText}
+            </button>
+          `;
+        });
+
+        if (st.submitted) {
+          html += `<div class="explain-box"><strong>التوضيح:</strong> ${item.exp}</div>`;
+        }
+
+        html += `</div>`;
+      });
+
+      html += `<div class="quiz-actions">`;
+      if (!st.submitted) {
+        html += `<button class="btn-primary" onclick="submitQuiz(${quizNum})">تسليم الاختبار وعرض النتيجة</button>`;
+      }
+      html += `
+        <button class="btn-gold" onclick="initQuiz(${quizNum}, false)">إعادة هذا الاختبار</button>
+        <button class="btn-gold" onclick="initQuiz(${quizNum}, true)">خلط ترتيب الأسئلة</button>
+      </div>`;
+
+      document.getElementById(`quiz${quizNum}-view`).innerHTML = html;
+    }
+
+    function selectAnswer(quizNum, qIdx, optIdx) {
+      if (STATE[quizNum].submitted) return;
+      const scrollPos = window.scrollY;
+      STATE[quizNum].answers[qIdx] = optIdx;
+      renderQuiz(quizNum);
+      window.scrollTo(0, scrollPos);
+    }
+
+    function submitQuiz(quizNum) {
+      STATE[quizNum].submitted = true;
+      renderQuiz(quizNum);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderVseprGallery() {
+      const shapes = [
+        { name: "خطي", info: "BeCl₂ · sp · 180°", bonds: [0, 180], lone: [] },
+        { name: "مثلث مستوٍ", info: "BF₃ · sp² · 120°", bonds: [90, 210, 330], lone: [] },
+        { name: "رباعي الأوجه منتظم", info: "CH₄ · sp³ · 109.5°", bonds: [45, 135, 225, 315], lone: [] },
+        { name: "مثلث هرمي", info: "NH₃ · sp³ · 107.3°", bonds: [205, 270, 335], lone: [90] },
+        { name: "منحني", info: "H₂O · sp³ · 104.5°", bonds: [225, 315], lone: [65, 115] },
+        { name: "ثنائي الهرم مثلثي", info: "PCl₅ · sp³d · 90°/120°", bonds: [90, 270, 0, 130, 230], lone: [] },
+        { name: "ثماني الأوجه", info: "SF₆ · sp³d² · 90°", bonds: [90, 270, 0, 180, 45, 225], lone: [] }
+      ];
+
+      const gallery = document.getElementById('vsepr-gallery');
+      gallery.innerHTML = shapes.map(s => {
+        let svg = `<svg viewBox="0 0 120 120" width="110" height="110">`;
+        s.bonds.forEach(deg => {
+          const rad = deg * Math.PI / 180;
+          const x = 60 + 38 * Math.cos(rad);
+          const y = 60 - 38 * Math.sin(rad);
+          svg += `<line x1="60" y1="60" x2="${x}" y2="${y}" stroke="#2563EB" stroke-width="3" />`;
+          svg += `<circle cx="${x}" cy="${y}" r="8" fill="#2563EB" />`;
+        });
+        s.lone.forEach(deg => {
+          const rad = deg * Math.PI / 180;
+          const x = 60 + 30 * Math.cos(rad);
+          const y = 60 - 30 * Math.sin(rad);
+          svg += `<circle cx="${x}" cy="${y}" r="5.5" fill="#FFFFFF" stroke="#D97706" stroke-width="2" />`;
+        });
+        svg += `<circle cx="60" cy="60" r="11" fill="#D97706" /></svg>`;
+        return `<div class="shape-box">${svg}<b>${s.name}</b><small>${s.info}</small></div>`;
+      }).join('');
+    }
+
+    renderVseprGallery();
+    [1, 2, 3].forEach(n => initQuiz(n, false));
+  </script>
+</body>
+</html>
